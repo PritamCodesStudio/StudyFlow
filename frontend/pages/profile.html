@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile — StudyFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/auth.css" />
+    <link rel="stylesheet" href="../assets/css/motion.css" />
+  </head>
+  <body>
+    <div class="sf-app">
+      <div class="sf-sidebar-backdrop" data-sf-sidebar-backdrop></div>
+
+      <aside class="sf-sidebar" data-sf-sidebar aria-label="Primary navigation">
+        <div class="sf-sidebar__brand">
+          <a href="../index.html" class="sf-brand-mark">
+            <span class="sf-brand-mark__icon" aria-hidden="true">SF</span>
+            <span>StudyFlow</span>
+          </a>
+          <button
+            type="button"
+            class="sf-sidebar__close"
+            data-sf-sidebar-close
+            aria-label="Close navigation menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sf-sidebar__label">Workspace</div>
+        <nav class="sf-sidebar__nav">
+          <a href="dashboard.html" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="profile.html" class="sf-nav-item is-active" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20a8 8 0 0 1 16 0" />
+            </svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sf-sidebar__footer">
+          <button type="button" id="sidebar-logout-btn" class="sf-btn sf-btn--secondary sf-btn--sm" style="width: 100%">
+            Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <div class="sf-main">
+        <header class="sf-topbar">
+          <div class="sf-topbar__left">
+            <button
+              type="button"
+              class="sf-icon-btn sf-topbar__menu-btn"
+              data-sf-sidebar-open
+              aria-label="Open navigation menu"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            </button>
+            <nav class="sf-breadcrumb" aria-label="Breadcrumb">
+              <a href="dashboard.html">Dashboard</a>
+              <span aria-hidden="true">/</span>
+              <span class="sf-breadcrumb__current">User Profile</span>
+            </nav>
+          </div>
+          <div class="sf-topbar__right">
+            <button type="button" id="topbar-logout-btn" class="sf-btn sf-btn--secondary sf-btn--sm">
+              Sign Out
+            </button>
+          </div>
+        </header>
+
+        <main class="sf-content">
+          <div class="sf-page-header">
+            <div class="sf-page-header__title-group">
+              <span class="eyebrow">Account Settings</span>
+              <h1>User Profile</h1>
+              <p class="sf-page-header__subtitle">
+                Manage your personal details, email verification status, and account password.
+              </p>
+            </div>
+            <span id="verify-badge" class="sf-badge">Loading...</span>
+          </div>
+
+          <div id="verify-alert" class="auth-alert" role="alert"></div>
+
+          <section class="sf-grid sf-grid--2">
+            <!-- Profile Details -->
+            <div class="sf-panel sf-stack">
+              <h3>Profile Details</h3>
+              <div id="profile-alert" class="auth-alert" role="alert"></div>
+              <form id="profile-form" class="auth-form" novalidate>
+                <div class="sf-field">
+                  <label class="sf-field__label" for="profile-name">Full name</label>
+                  <input id="profile-name" type="text" class="sf-input" required />
+                </div>
+                <div class="sf-field">
+                  <label class="sf-field__label" for="profile-email">Email address</label>
+                  <input id="profile-email" type="email" class="sf-input" disabled />
+                </div>
+                <div class="sf-row">
+                  <button id="profile-save-btn" type="submit" class="sf-btn sf-btn--primary">
+                    Save Changes
+                  </button>
+                  <button id="resend-verify-btn" type="button" class="sf-btn sf-btn--secondary" style="display: none">
+                    Resend Verification
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Change Password -->
+            <div class="sf-panel sf-stack">
+              <h3>Change Password</h3>
+              <div id="pw-alert" class="auth-alert" role="alert"></div>
+              <form id="pw-form" class="auth-form" novalidate>
+                <div class="sf-field">
+                  <label class="sf-field__label" for="current_password">Current password</label>
+                  <input id="current_password" type="password" class="sf-input" required />
+                </div>
+                <div class="sf-field">
+                  <label class="sf-field__label" for="new_password">New password</label>
+                  <input id="new_password" type="password" class="sf-input" required />
+                </div>
+                <div class="sf-field">
+                  <label class="sf-field__label" for="confirm_password">Confirm new password</label>
+                  <input id="confirm_password" type="password" class="sf-input" required />
+                </div>
+                <button id="pw-save-btn" type="submit" class="sf-btn sf-btn--primary">
+                  Update Password
+                </button>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script>
+      const nameInput = document.getElementById("profile-name");
+      const emailInput = document.getElementById("profile-email");
+      const verifyBadge = document.getElementById("verify-badge");
+      const verifyAlert = document.getElementById("verify-alert");
+      const resendBtn = document.getElementById("resend-verify-btn");
+      const profileAlert = document.getElementById("profile-alert");
+      const pwAlert = document.getElementById("pw-alert");
+
+      async function loadProfile() {
+        const params = new URLSearchParams(window.location.search);
+        const verifyToken = params.get("verify");
+        if (verifyToken) {
+          try {
+            const res = await StudyFlowAuth.apiRequest("/auth/verify-email", {
+              method: "POST",
+              body: { token: verifyToken },
+            });
+            StudyFlowAuth.showAlert(verifyAlert, res.message, "success");
+          } catch (err) {
+            StudyFlowAuth.showAlert(verifyAlert, err.message, "error");
+          }
+        }
+
+        const user = await StudyFlowAuth.requireAuth({ redirectTo: "login.html" });
+        if (!user) return;
+
+        nameInput.value = user.full_name;
+        emailInput.value = user.email;
+
+        if (user.is_verified) {
+          verifyBadge.textContent = "Email Verified";
+          verifyBadge.className = "sf-badge sf-badge--accent";
+          resendBtn.style.display = "none";
+        } else {
+          verifyBadge.textContent = "Verification Pending";
+          verifyBadge.className = "sf-badge";
+          resendBtn.style.display = "inline-flex";
+        }
+      }
+
+      document.getElementById("profile-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        StudyFlowAuth.clearAlert(profileAlert);
+        const full_name = nameInput.value.trim();
+        if (full_name.length < 2) {
+          return StudyFlowAuth.showAlert(profileAlert, "Full name must be at least 2 characters.");
+        }
+        try {
+          const updated = await StudyFlowAuth.apiRequest("/auth/me", {
+            method: "PATCH",
+            body: { full_name },
+            csrf: true,
+          });
+          nameInput.value = updated.full_name;
+          StudyFlowAuth.showAlert(profileAlert, "Profile updated successfully.", "success");
+        } catch (err) {
+          StudyFlowAuth.showAlert(profileAlert, err.message, "error");
+        }
+      });
+
+      resendBtn.addEventListener("click", async () => {
+        StudyFlowAuth.clearAlert(verifyAlert);
+        try {
+          const res = await StudyFlowAuth.apiRequest("/auth/resend-verification", {
+            method: "POST",
+            csrf: true,
+          });
+          StudyFlowAuth.showAlert(verifyAlert, res.message, "info");
+        } catch (err) {
+          StudyFlowAuth.showAlert(verifyAlert, err.message, "error");
+        }
+      });
+
+      document.getElementById("pw-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        StudyFlowAuth.clearAlert(pwAlert);
+        const current_password = document.getElementById("current_password").value;
+        const new_password = document.getElementById("new_password").value;
+        const confirm_password = document.getElementById("confirm_password").value;
+
+        const pwErr = StudyFlowAuth.validatePassword(new_password);
+        if (pwErr) return StudyFlowAuth.showAlert(pwAlert, pwErr);
+        if (new_password !== confirm_password) {
+          return StudyFlowAuth.showAlert(pwAlert, "New passwords do not match.");
+        }
+
+        try {
+          const res = await StudyFlowAuth.apiRequest("/auth/change-password", {
+            method: "POST",
+            body: { current_password, new_password, confirm_password },
+            csrf: true,
+          });
+          StudyFlowAuth.showAlert(pwAlert, res.message, "success");
+          e.target.reset();
+        } catch (err) {
+          StudyFlowAuth.showAlert(pwAlert, err.message, "error");
+        }
+      });
+
+      document.getElementById("sidebar-logout-btn").addEventListener("click", () => {
+        StudyFlowAuth.logout({ redirectTo: "login.html" });
+      });
+      document.getElementById("topbar-logout-btn").addEventListener("click", () => {
+        StudyFlowAuth.logout({ redirectTo: "login.html" });
+      });
+
+      loadProfile();
+    </script>
+  </body>
+</html>

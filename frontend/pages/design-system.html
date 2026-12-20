@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyFlow — Design System (Part 02)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/motion.css" />
+    <style>
+      .ds-swatch {
+        background: var(--color-bg-card);
+        border: var(--border-default);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+      .ds-swatch__color {
+        height: 68px;
+        border-bottom: var(--border-default);
+      }
+      .ds-swatch__meta {
+        padding: var(--space-3);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .ds-swatch__name {
+        font-size: var(--text-xs);
+        font-weight: var(--weight-semibold);
+      }
+      .ds-swatch__hex {
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        color: var(--color-text-secondary);
+      }
+      .ds-type-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--space-4);
+        padding: var(--space-3) 0;
+        border-bottom: var(--border-default);
+        flex-wrap: wrap;
+      }
+      .ds-type-row:last-child {
+        border-bottom: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sf-app">
+      <!-- Mobile backdrop -->
+      <div class="sf-sidebar-backdrop" data-sf-sidebar-backdrop></div>
+
+      <!-- 1. Sidebar -->
+      <aside class="sf-sidebar" data-sf-sidebar aria-label="Primary navigation">
+        <div class="sf-sidebar__brand">
+          <a href="../index.html" class="sf-brand-mark">
+            <span class="sf-brand-mark__icon" aria-hidden="true">SF</span>
+            <span>StudyFlow</span>
+          </a>
+          <button
+            type="button"
+            class="sf-sidebar__close"
+            data-sf-sidebar-close
+            aria-label="Close navigation menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sf-sidebar__label">Workspace</div>
+        <nav class="sf-sidebar__nav">
+          <a href="../index.html" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="#video-cards" class="sf-nav-item is-active" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="5" width="15" height="14" rx="2" />
+              <path d="m17 10 5-3v10l-5-3" />
+            </svg>
+            <span>My Videos</span>
+            <span class="sf-nav-item__badge">12</span>
+          </a>
+          <a href="#chapter-cards" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>My Library</span>
+          </a>
+          <a href="#tabs-section" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5" />
+            </svg>
+            <span>My Notes</span>
+          </a>
+          <a href="#progress-section" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Practice</span>
+          </a>
+          <a href="#stats-section" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 3v18h18" />
+              <path d="M7 14l4-4 4 3 5-6" />
+            </svg>
+            <span>Analytics</span>
+          </a>
+        </nav>
+
+        <div class="sf-sidebar__label">System</div>
+        <nav class="sf-sidebar__nav">
+          <a href="#palette-section" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sf-sidebar__footer">
+          <div class="sf-sidebar__profile">
+            <span class="sf-avatar" aria-hidden="true">PS</span>
+            <div>
+              <div class="sf-sidebar__profile-name">Pritam Santra</div>
+              <div class="sf-sidebar__profile-role">Scholar · v0.2</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="sf-main">
+        <!-- 2. Top Navigation -->
+        <header class="sf-topbar">
+          <div class="sf-topbar__left">
+            <button
+              type="button"
+              class="sf-icon-btn sf-topbar__menu-btn"
+              data-sf-sidebar-open
+              aria-label="Open navigation menu"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            </button>
+            <nav class="sf-breadcrumb" aria-label="Breadcrumb">
+              <span>StudyFlow</span>
+              <span aria-hidden="true">/</span>
+              <span class="sf-breadcrumb__current">Design System</span>
+            </nav>
+          </div>
+
+          <div class="sf-topbar__right">
+            <div class="sf-search sf-topbar__search">
+              <svg class="sf-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                class="sf-search__input"
+                placeholder="Search components..."
+                aria-label="Search components"
+              />
+              <span class="sf-search__kbd">/</span>
+            </div>
+
+            <div class="sf-tooltip">
+              <button type="button" class="sf-icon-btn" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span class="sf-icon-btn__dot" aria-hidden="true"></span>
+              </button>
+              <span class="sf-tooltip__content" role="tooltip">2 unread updates</span>
+            </div>
+
+            <button
+              type="button"
+              class="sf-btn sf-btn--primary sf-btn--sm"
+              data-sf-modal-open="add-video-modal"
+            >
+              + Add Video
+            </button>
+          </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="sf-content">
+          <div class="sf-page-header">
+            <div class="sf-page-header__title-group">
+              <span class="eyebrow">Part 02 · Visual Language &amp; UI Kit</span>
+              <h1>StudyFlow Design System</h1>
+              <p class="sf-page-header__subtitle">
+                Editorial Academic Dashboard with Neo-Brutalist influences. Built
+                with centralized CSS custom properties, crisp borders, and zero
+                decorative bloat.
+              </p>
+            </div>
+            <div class="sf-page-header__actions">
+              <span class="sf-badge sf-badge--forest">18 Components</span>
+              <span class="sf-badge sf-badge--accent">CSS Tokens Ready</span>
+            </div>
+          </div>
+
+          <!-- Palette -->
+          <section class="sf-section" id="palette-section">
+            <div class="sf-section__header">
+              <h2>Colour Palette</h2>
+              <span class="sf-section__meta">assets/css/tokens.css</span>
+            </div>
+            <div class="sf-grid sf-grid--4">
+              <div class="ds-swatch">
+                <div class="ds-swatch__color" style="background: #F5F2E9"></div>
+                <div class="ds-swatch__meta">
+                  <span class="ds-swatch__name">Primary Background</span>
+                  <span class="ds-swatch__hex">#F5F2E9 · --color-bg-page</span>
+                </div>
+              </div>
+              <div class="ds-swatch">
+                <div class="ds-swatch__color" style="background: #183529"></div>
+                <div class="ds-swatch__meta">
+                  <span class="ds-swatch__name">Sidebar Background</span>
+                  <span class="ds-swatch__hex">#183529 · --color-bg-sidebar</span>
+                </div>
+              </div>
+              <div class="ds-swatch">
+                <div class="ds-swatch__color" style="background: #D6F45B"></div>
+                <div class="ds-swatch__meta">
+                  <span class="ds-swatch__name">Primary Accent</span>
+                  <span class="ds-swatch__hex">#D6F45B · --color-accent</span>
+                </div>
+              </div>
+              <div class="ds-swatch">
+                <div class="ds-swatch__color" style="background: #252A25"></div>
+                <div class="ds-swatch__meta">
+                  <span class="ds-swatch__name">Primary Text</span>
+                  <span class="ds-swatch__hex">#252A25 · --color-text-primary</span>
+                </div>
+              </div>
+              <div class="ds-swatch">
+                <div class="ds-swatch__color" style="background: #77796F"></div>
+                <div class="ds-swatch__meta">
+                  <span class="ds-swatch__name">Secondary Text</span>
+                  <span class="ds-swatch__hex">#77796F · --color-text-secondary</span>
+                </div>
+              </div>
+              <div class="ds-swatch">
+                <div class="ds-swatch__color" style="background: #DCD9CD"></div>
+                <div class="ds-swatch__meta">
+                  <span class="ds-swatch__name">Borders</span>
+                  <span class="ds-swatch__hex">#DCD9CD · --color-border</span>
+                </div>
+              </div>
+              <div class="ds-swatch">
+                <div class="ds-swatch__color" style="background: #FFFFFF"></div>
+                <div class="ds-swatch__meta">
+                  <span class="ds-swatch__name">Card Background</span>
+                  <span class="ds-swatch__hex">#FFFFFF · --color-bg-card</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Typography -->
+          <section class="sf-section">
+            <div class="sf-section__header">
+              <h2>Typography</h2>
+              <span class="sf-section__meta">Manrope · Inter · JetBrains Mono</span>
+            </div>
+            <div class="sf-panel">
+              <div class="ds-type-row">
+                <span style="font-family: var(--font-heading); font-size: var(--text-2xl); font-weight: 800">
+                  Headings in Manrope
+                </span>
+                <span class="text-mono text-muted">Manrope / 800 / -0.02em</span>
+              </div>
+              <div class="ds-type-row">
+                <span style="font-family: var(--font-body); font-size: var(--text-base)">
+                  Body copy in Inter for crisp long-form reading across lectures, summaries, and study notes.
+                </span>
+                <span class="text-mono text-muted">Inter / 400 / 1.55</span>
+              </div>
+              <div class="ds-type-row">
+                <span class="mono" style="font-size: var(--text-sm)">
+                  00:14:32 &nbsp;|&nbsp; CH-03 &nbsp;|&nbsp; SELECT 1;
+                </span>
+                <span class="text-mono text-muted">JetBrains Mono / 400–600</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3, 4, 5, 14: Buttons & Tooltips -->
+          <section class="sf-section">
+            <div class="sf-section__header">
+              <h2>Buttons &amp; Tooltips</h2>
+              <span class="sf-section__meta">Components #3, #4, #5, #14</span>
+            </div>
+            <div class="sf-panel sf-stack">
+              <div class="sf-row">
+                <button type="button" class="sf-btn sf-btn--primary">Primary Button</button>
+                <button type="button" class="sf-btn sf-btn--secondary">Secondary Button</button>
+                <button type="button" class="sf-btn sf-btn--danger">Destructive</button>
+                <button type="button" class="sf-btn sf-btn--primary" disabled>Disabled</button>
+              </div>
+              <hr class="divider" />
+              <div class="sf-row">
+                <div class="sf-tooltip">
+                  <button type="button" class="sf-icon-btn" aria-label="Bookmark lecture">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </button>
+                  <span class="sf-tooltip__content" role="tooltip">Bookmark lecture</span>
+                </div>
+
+                <div class="sf-tooltip">
+                  <button type="button" class="sf-icon-btn" aria-label="Add note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </button>
+                  <span class="sf-tooltip__content" role="tooltip">Add timestamped note</span>
+                </div>
+
+                <div class="sf-tooltip">
+                  <button type="button" class="sf-icon-btn" aria-label="Share link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="18" cy="5" r="3" />
+                      <circle cx="6" cy="12" r="3" />
+                      <circle cx="18" cy="19" r="3" />
+                      <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+                    </svg>
+                  </button>
+                  <span class="sf-tooltip__content" role="tooltip">Copy study link</span>
+                </div>
+                <span class="text-mono text-muted">Hover icon buttons for tooltip preview</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6, 7: Search Input & Dropdown -->
+          <section class="sf-section">
+            <div class="sf-section__header">
+              <h2>Search Input &amp; Dropdown</h2>
+              <span class="sf-section__meta">Components #6, #7</span>
+            </div>
+            <div class="sf-panel sf-grid sf-grid--2">
+              <div class="sf-field">
+                <label class="sf-field__label" for="demo-search">Search Lectures</label>
+                <div class="sf-search">
+                  <svg class="sf-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                  </svg>
+                  <input
+                    id="demo-search"
+                    type="search"
+                    class="sf-search__input"
+                    placeholder="Search videos, transcripts, notes..."
+                  />
+                  <span class="sf-search__kbd">Ctrl K</span>
+                </div>
+              </div>
+
+              <div class="sf-field">
+                <span class="sf-field__label">Filter by Subject</span>
+                <div class="sf-dropdown" data-sf-dropdown>
+                  <button
+                    type="button"
+                    class="sf-dropdown__trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span data-sf-dropdown-label>All Subjects</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                  <div class="sf-dropdown__menu" role="listbox">
+                    <button type="button" class="sf-dropdown__item is-selected" data-value="all">
+                      All Subjects
+                    </button>
+                    <button type="button" class="sf-dropdown__item" data-value="cs">
+                      Computer Science
+                    </button>
+                    <button type="button" class="sf-dropdown__item" data-value="math">
+                      Linear Algebra
+                    </button>
+                    <button type="button" class="sf-dropdown__item" data-value="systems">
+                      Distributed Systems
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 12: Statistics Cards -->
+          <section class="sf-section" id="stats-section">
+            <div class="sf-section__header">
+              <h2>Statistics Cards</h2>
+              <span class="sf-section__meta">Component #12</span>
+            </div>
+            <div class="sf-grid sf-grid--4">
+              <article class="sf-stat-card sf-stat-card--accent">
+                <span class="sf-stat-card__label">Weekly Focus</span>
+                <div class="sf-stat-card__value">14.5h</div>
+                <span class="sf-stat-card__delta">+2.1h vs last week</span>
+              </article>
+              <article class="sf-stat-card">
+                <span class="sf-stat-card__label">Videos Completed</span>
+                <div class="sf-stat-card__value">28</div>
+                <span class="sf-stat-card__delta">+4 this week</span>
+              </article>
+              <article class="sf-stat-card">
+                <span class="sf-stat-card__label">Active Notes</span>
+                <div class="sf-stat-card__value">142</div>
+                <span class="sf-stat-card__delta">36 pinned</span>
+              </article>
+              <article class="sf-stat-card">
+                <span class="sf-stat-card__label">Quiz Accuracy</span>
+                <div class="sf-stat-card__value">84%</div>
+                <span class="sf-stat-card__delta sf-stat-card__delta--warn">Needs review: Ch. 4</span>
+              </article>
+            </div>
+          </section>
+
+          <!-- 9: Video Cards -->
+          <section class="sf-section" id="video-cards">
+            <div class="sf-section__header">
+              <h2>Video Cards</h2>
+              <span class="sf-section__meta">Component #9</span>
+            </div>
+            <div class="sf-grid sf-grid--3">
+              <article class="sf-video-card">
+                <div class="sf-video-card__thumb sf-video-card__thumb-pattern">
+                  <span class="sf-video-card__tag">CS-204</span>
+                  <span>LECTURE PREVIEW</span>
+                  <span class="sf-video-card__duration">42:18</span>
+                </div>
+                <div class="sf-video-card__body">
+                  <h3 class="sf-video-card__title">Graph Algorithms: Shortest Paths &amp; Dijkstra</h3>
+                  <div class="sf-video-card__meta">
+                    <span>Prof. H. Nair</span>
+                    <span>&middot;</span>
+                    <span class="mono">6 Chapters</span>
+                  </div>
+                  <div class="sf-video-card__footer">
+                    <div class="sf-video-card__progress-row">
+                      <span>Progress</span>
+                      <span>72%</span>
+                    </div>
+                    <div class="sf-progress sf-progress--accent">
+                      <div class="sf-progress__bar" style="width: 72%"></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="sf-video-card">
+                <div class="sf-video-card__thumb sf-video-card__thumb-pattern">
+                  <span class="sf-video-card__tag">MATH-110</span>
+                  <span>LECTURE PREVIEW</span>
+                  <span class="sf-video-card__duration">58:04</span>
+                </div>
+                <div class="sf-video-card__body">
+                  <h3 class="sf-video-card__title">Eigenvalues, Eigenvectors &amp; Diagonalization</h3>
+                  <div class="sf-video-card__meta">
+                    <span>Dr. E. Vance</span>
+                    <span>&middot;</span>
+                    <span class="mono">8 Chapters</span>
+                  </div>
+                  <div class="sf-video-card__footer">
+                    <div class="sf-video-card__progress-row">
+                      <span>Progress</span>
+                      <span>35%</span>
+                    </div>
+                    <div class="sf-progress">
+                      <div class="sf-progress__bar" style="width: 35%"></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="sf-video-card">
+                <div class="sf-video-card__thumb sf-video-card__thumb-pattern">
+                  <span class="sf-video-card__tag">SYS-301</span>
+                  <span>LECTURE PREVIEW</span>
+                  <span class="sf-video-card__duration">36:45</span>
+                </div>
+                <div class="sf-video-card__body">
+                  <h3 class="sf-video-card__title">PostgreSQL Indexing &amp; Query Planner Basics</h3>
+                  <div class="sf-video-card__meta">
+                    <span>A. Mukherjee</span>
+                    <span>&middot;</span>
+                    <span class="mono">5 Chapters</span>
+                  </div>
+                  <div class="sf-video-card__footer">
+                    <div class="sf-video-card__progress-row">
+                      <span>Completed</span>
+                      <span>100%</span>
+                    </div>
+                    <div class="sf-progress">
+                      <div class="sf-progress__bar" style="width: 100%"></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 10: Chapter Cards -->
+          <section class="sf-section" id="chapter-cards">
+            <div class="sf-section__header">
+              <h2>Chapter Cards</h2>
+              <span class="sf-section__meta">Component #10</span>
+            </div>
+            <div class="sf-stack">
+              <article class="sf-chapter-card">
+                <span class="sf-chapter-card__index">01</span>
+                <div class="sf-chapter-card__content">
+                  <div class="sf-chapter-card__header">
+                    <h3 class="sf-chapter-card__title">Problem Setup &amp; Weighted Graphs</h3>
+                    <span class="sf-chapter-card__time">00:00 – 06:45</span>
+                  </div>
+                  <p class="sf-chapter-card__desc">
+                    Adjacency lists vs. matrices, edge weight constraints, and formal shortest-path notation.
+                  </p>
+                </div>
+              </article>
+
+              <article class="sf-chapter-card is-active">
+                <span class="sf-chapter-card__index">02</span>
+                <div class="sf-chapter-card__content">
+                  <div class="sf-chapter-card__header">
+                    <h3 class="sf-chapter-card__title">Greedy Relaxation &amp; Priority Queue</h3>
+                    <span class="sf-chapter-card__time">06:45 – 19:20</span>
+                  </div>
+                  <p class="sf-chapter-card__desc">
+                    Maintaining distance invariants with a binary min-heap for O((V + E) log V) complexity.
+                  </p>
+                </div>
+              </article>
+
+              <article class="sf-chapter-card">
+                <span class="sf-chapter-card__index">03</span>
+                <div class="sf-chapter-card__content">
+                  <div class="sf-chapter-card__header">
+                    <h3 class="sf-chapter-card__title">Negative Weights &amp; Bellman-Ford</h3>
+                    <span class="sf-chapter-card__time">19:20 – 31:05</span>
+                  </div>
+                  <p class="sf-chapter-card__desc">
+                    Why Dijkstra fails with negative edges and when to switch to iterative edge relaxation.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 11: Progress Bars -->
+          <section class="sf-section" id="progress-section">
+            <div class="sf-section__header">
+              <h2>Progress Bars</h2>
+              <span class="sf-section__meta">Component #11</span>
+            </div>
+            <div class="sf-panel sf-stack">
+              <div class="sf-progress-wrap">
+                <div class="sf-progress-wrap__header">
+                  <span>Course Completion (Default)</span>
+                  <span class="mono">64%</span>
+                </div>
+                <div class="sf-progress">
+                  <div class="sf-progress__bar" style="width: 64%"></div>
+                </div>
+              </div>
+              <div class="sf-progress-wrap">
+                <div class="sf-progress-wrap__header">
+                  <span>Weekly Study Target (Accent)</span>
+                  <span class="mono">85%</span>
+                </div>
+                <div class="sf-progress sf-progress--lg sf-progress--accent">
+                  <div class="sf-progress__bar" style="width: 85%"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 13: Tabs -->
+          <section class="sf-section" id="tabs-section">
+            <div class="sf-section__header">
+              <h2>Tabs</h2>
+              <span class="sf-section__meta">Component #13</span>
+            </div>
+            <div class="sf-panel">
+              <div class="sf-tabs" data-sf-tabs>
+                <div class="sf-tabs__list" role="tablist">
+                  <button type="button" class="sf-tab is-active" role="tab" aria-selected="true" data-sf-tab="overview">
+                    Overview
+                  </button>
+                  <button type="button" class="sf-tab" role="tab" aria-selected="false" data-sf-tab="transcript">
+                    Transcript
+                  </button>
+                  <button type="button" class="sf-tab" role="tab" aria-selected="false" data-sf-tab="notes">
+                    Notes
+                  </button>
+                  <button type="button" class="sf-tab" role="tab" aria-selected="false" data-sf-tab="quiz">
+                    Practice Quiz
+                  </button>
+                </div>
+                <div class="sf-tab__panel is-active" data-sf-tab-panel="overview">
+                  <p class="text-muted">
+                    Concise lecture summary, key concepts, and prerequisite readings appear here.
+                  </p>
+                </div>
+                <div class="sf-tab__panel" data-sf-tab-panel="transcript">
+                  <p class="mono" style="font-size: var(--text-xs)">
+                    [06:45] Whenever we pop the minimum-distance vertex from the priority queue, its shortest path is finalized.
+                  </p>
+                </div>
+                <div class="sf-tab__panel" data-sf-tab-panel="notes">
+                  <p class="text-muted">
+                    Your timestamped study notes and bookmarked definitions will be listed here.
+                  </p>
+                </div>
+                <div class="sf-tab__panel" data-sf-tab-panel="quiz">
+                  <p class="text-muted">
+                    Practice questions generated from this lecture's chapters appear in this tab.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8, 15, 18: Interactive Overlays -->
+          <section class="sf-section">
+            <div class="sf-section__header">
+              <h2>Modals, Confirmation Dialogs &amp; Toasts</h2>
+              <span class="sf-section__meta">Components #8, #15, #18</span>
+            </div>
+            <div class="sf-panel sf-row">
+              <button type="button" class="sf-btn sf-btn--primary" data-sf-modal-open="add-video-modal">
+                Open Modal
+              </button>
+              <button type="button" class="sf-btn sf-btn--secondary" data-sf-modal-open="confirm-delete-modal">
+                Open Confirmation Dialog
+              </button>
+              <button
+                type="button"
+                class="sf-btn sf-btn--secondary"
+                onclick="StudyFlowUI.toast({ title: 'Note saved', description: 'Timestamp 06:45 added to CS-204.', variant: 'accent' })"
+              >
+                Show Accent Toast
+              </button>
+              <button
+                type="button"
+                class="sf-btn sf-btn--secondary"
+                onclick="StudyFlowUI.toast({ title: 'Sync complete', description: 'Library metadata is up to date.', variant: 'success' })"
+              >
+                Show Standard Toast
+              </button>
+            </div>
+          </section>
+
+          <!-- 16, 17: Loading Skeleton & Empty State -->
+          <section class="sf-section">
+            <div class="sf-section__header">
+              <h2>Loading Skeleton &amp; Empty State</h2>
+              <span class="sf-section__meta">Components #16, #17</span>
+            </div>
+            <div class="sf-grid sf-grid--2">
+              <div class="sf-panel sf-stack" aria-busy="true" aria-label="Loading card placeholder">
+                <div class="sf-skeleton sf-skeleton--media"></div>
+                <div class="sf-skeleton sf-skeleton--title"></div>
+                <div class="sf-skeleton sf-skeleton--text"></div>
+                <div class="sf-skeleton sf-skeleton--short"></div>
+              </div>
+
+              <div class="sf-empty-state">
+                <div class="sf-empty-state__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  </svg>
+                </div>
+                <h3 class="sf-empty-state__title">No saved notes yet</h3>
+                <p class="sf-empty-state__desc">
+                  Pause any lecture to capture timestamped highlights, equations, or questions for review.
+                </p>
+                <button type="button" class="sf-btn sf-btn--primary sf-btn--sm" data-sf-modal-open="add-video-modal">
+                  Import first video
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- 8. Modal -->
+    <div
+      id="add-video-modal"
+      class="sf-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="add-video-title"
+      aria-hidden="true"
+    >
+      <div class="sf-modal">
+        <div class="sf-modal__header">
+          <h3 id="add-video-title" class="sf-modal__title">Add Lecture Video</h3>
+          <button
+            type="button"
+            class="sf-icon-btn sf-icon-btn--sm"
+            data-sf-modal-close
+            aria-label="Close modal"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="sf-modal__body">
+          <p>Paste a video URL or upload a recorded lecture to organize chapters and study notes.</p>
+          <div class="sf-field">
+            <label class="sf-field__label" for="video-url-input">Video URL</label>
+            <input
+              id="video-url-input"
+              type="url"
+              class="sf-input"
+              placeholder="https://example.edu/lectures/graph-algorithms"
+            />
+          </div>
+          <div class="sf-field">
+            <label class="sf-field__label" for="video-course-input">Course Code</label>
+            <input id="video-course-input" type="text" class="sf-input" placeholder="e.g. CS-204" />
+          </div>
+        </div>
+        <div class="sf-modal__footer">
+          <button type="button" class="sf-btn sf-btn--secondary" data-sf-modal-close>Cancel</button>
+          <button
+            type="button"
+            class="sf-btn sf-btn--primary"
+            data-sf-modal-close
+            onclick="StudyFlowUI.toast({ title: 'Demo action', description: 'Backend import will be wired in a later part.', variant: 'accent' })"
+          >
+            Queue Lecture
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18. Confirmation Dialog -->
+    <div
+      id="confirm-delete-modal"
+      class="sf-modal-backdrop"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirm-delete-title"
+      aria-hidden="true"
+    >
+      <div class="sf-modal sf-modal--compact">
+        <div class="sf-modal__header">
+          <h3 id="confirm-delete-title" class="sf-modal__title">Delete this note?</h3>
+          <button
+            type="button"
+            class="sf-icon-btn sf-icon-btn--sm"
+            data-sf-modal-close
+            aria-label="Close dialog"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="sf-modal__body">
+          <p>
+            This action permanently removes the timestamped note from your CS-204 study library. You cannot undo this.
+          </p>
+        </div>
+        <div class="sf-modal__footer">
+          <button type="button" class="sf-btn sf-btn--secondary" data-sf-modal-close>Keep Note</button>
+          <button
+            type="button"
+            class="sf-btn sf-btn--danger"
+            data-sf-modal-close
+            onclick="StudyFlowUI.toast({ title: 'Note removed', description: 'Confirmation dialog demo completed.', variant: 'danger' })"
+          >
+            Delete Note
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/motion.js"></script>
+  </body>
+</html>

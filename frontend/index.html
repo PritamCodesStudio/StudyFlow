@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyFlow — Learn Smarter. Not Longer.</title>
+    <meta
+      name="description"
+      content="Transform lengthy educational videos into structured chapters, intelligent notes, and interactive assessments with StudyFlow."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/landing.css" />
+    <link rel="stylesheet" href="assets/css/motion.css" />
+  </head>
+  <body>
+    <!-- 1. Navigation -->
+    <header class="lp-header">
+      <div class="lp-container">
+        <nav class="lp-nav" aria-label="Main navigation">
+          <a href="index.html" class="lp-brand">
+            <span class="lp-brand__mark" aria-hidden="true">SF</span>
+            <span>StudyFlow</span>
+          </a>
+
+          <div class="lp-nav__links">
+            <a href="#features" class="lp-nav__link">Features</a>
+            <a href="#how-it-works" class="lp-nav__link">How it works</a>
+            <a href="#about" class="lp-nav__link">About</a>
+            <a href="#faq" class="lp-nav__link">FAQ</a>
+          </div>
+
+          <div class="lp-nav__actions">
+            <a href="pages/login.html" class="sf-btn sf-btn--secondary sf-btn--sm">
+              Login
+            </a>
+            <a href="pages/register.html" class="sf-btn sf-btn--primary sf-btn--sm">
+              Get Started
+            </a>
+          </div>
+
+          <button
+            type="button"
+            class="sf-icon-btn lp-nav__toggle"
+            data-lp-menu-toggle
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div id="mobile-nav" class="lp-mobile-menu" data-lp-mobile-menu>
+        <div class="lp-mobile-menu__links">
+          <a href="#features" class="lp-nav__link">Features</a>
+          <a href="#how-it-works" class="lp-nav__link">How it works</a>
+          <a href="#about" class="lp-nav__link">About</a>
+          <a href="#faq" class="lp-nav__link">FAQ</a>
+        </div>
+        <div class="lp-mobile-menu__actions">
+          <a href="pages/login.html" class="sf-btn sf-btn--secondary sf-btn--sm">
+            Login
+          </a>
+          <a href="pages/register.html" class="sf-btn sf-btn--primary sf-btn--sm">
+            Get Started
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Hero Section -->
+      <section class="lp-hero" aria-labelledby="hero-heading">
+        <div class="lp-container">
+          <div class="lp-hero__grid">
+            <div class="lp-hero__copy">
+              <span class="sf-badge sf-badge--forest sf-hero-enter">Editorial Learning Platform</span>
+              <h1 id="hero-heading" class="lp-hero__title sf-hero-enter sf-hero-enter--delay-1">
+                Learn smarter. Not longer.
+              </h1>
+              <p class="lp-hero__subtitle sf-hero-enter sf-hero-enter--delay-2">
+                Transform lengthy educational videos into structured chapters,
+                intelligent notes and interactive assessments.
+              </p>
+              <div class="lp-hero__ctas sf-hero-enter sf-hero-enter--delay-3">
+                <a href="pages/register.html" class="sf-btn sf-btn--primary sf-btn--lg">
+                  Start Learning
+                </a>
+                <a href="#features" class="sf-btn sf-btn--secondary sf-btn--lg">
+                  Explore Features
+                </a>
+              </div>
+              <p class="lp-hero__note">
+                <span>Built for focused lectures, tutorials, and exam revision.</span>
+              </p>
+            </div>
+
+            <!-- Hero Visual Preview of the Learning Studio -->
+            <div class="lp-hero-preview sf-hero-enter sf-hero-enter--delay-4" aria-label="StudyFlow learning studio preview">
+              <div class="lp-hero-preview__bar">
+                <span>STUDYFLOW STUDIO</span>
+                <span>CS-204 · LECTURE 07</span>
+              </div>
+              <div class="lp-hero-preview__body">
+                <div class="lp-player-mock">
+                  <div class="lp-player-mock__top">
+                    <span class="sf-badge sf-badge--accent">CH-02</span>
+                    <span class="text-mono" style="color: #E9ECE6">1.25x</span>
+                  </div>
+                  <div class="lp-player-mock__center">
+                    <span class="lp-player-mock__play" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="6,4 20,12 6,20" />
+                      </svg>
+                    </span>
+                    <span class="lp-player-mock__caption">
+                      Greedy Relaxation &amp; Priority Queues
+                    </span>
+                  </div>
+                  <div class="lp-player-mock__controls">
+                    <div class="lp-player-mock__timeline">
+                      <div class="lp-player-mock__timeline-fill" style="width: 42%"></div>
+                    </div>
+                    <div class="lp-player-mock__time-row">
+                      <span>14:20</span>
+                      <span>42:18</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sf-chapter-card is-active">
+                  <span class="sf-chapter-card__index">02</span>
+                  <div class="sf-chapter-card__content">
+                    <div class="sf-chapter-card__header">
+                      <span class="sf-chapter-card__title">Structured Study Note</span>
+                      <span class="sf-chapter-card__time">07:10 – 19:45</span>
+                    </div>
+                    <p class="sf-chapter-card__desc">
+                      Min-heap priority queues keep shortest-path extraction logarithmic across sparse graphs.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. How It Works -->
+      <section id="how-it-works" class="lp-section" aria-labelledby="how-heading">
+        <div class="lp-container">
+          <div class="lp-section__intro">
+            <span class="eyebrow">How it works</span>
+            <h2 id="how-heading" class="lp-section__title">
+              From raw video link to structured revision in three steps.
+            </h2>
+            <p class="lp-section__desc">
+              Stop scrubbing blindly through hour-long recordings. Organise every lecture into a repeatable study workflow.
+            </p>
+          </div>
+
+          <div class="lp-steps" data-sf-stagger>
+            <article class="lp-step" data-sf-reveal>
+              <span class="lp-step__num">01</span>
+              <h3 class="lp-step__title">Paste your educational video link.</h3>
+              <p class="lp-step__text">
+                Add a supported lecture or tutorial link to your workspace so StudyFlow can inspect its transcript and structure.
+              </p>
+            </article>
+
+            <article class="lp-step" data-sf-reveal>
+              <span class="lp-step__num">02</span>
+              <h3 class="lp-step__title">Generate structured chapters and study materials.</h3>
+              <p class="lp-step__text">
+                Long recordings are broken into clear timestamped chapters, concise study notes, and topic-focused practice questions.
+              </p>
+            </article>
+
+            <article class="lp-step" data-sf-reveal>
+              <span class="lp-step__num">03</span>
+              <h3 class="lp-step__title">Learn, revise and track your progress.</h3>
+              <p class="lp-step__text">
+                Watch chapter by chapter, bookmark key explanations, complete MCQ checks, and review what needs another pass.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Features -->
+      <section id="features" class="lp-section lp-section--surface" aria-labelledby="features-heading">
+        <div class="lp-container">
+          <div class="lp-section__intro">
+            <span class="eyebrow">Core capabilities</span>
+            <h2 id="features-heading" class="lp-section__title">
+              Everything needed for active video learning.
+            </h2>
+            <p class="lp-section__desc">
+              Focused academic tools designed around clarity, comprehension, and retention.
+            </p>
+          </div>
+
+          <div class="lp-features" data-sf-stagger>
+            <article class="lp-feature-card" data-sf-reveal>
+              <span class="lp-feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 6h16M4 12h10M4 18h7" />
+                  <path d="M17 14l3 3-3 3" />
+                </svg>
+              </span>
+              <h3 class="lp-feature-card__title">AI chapter generation</h3>
+              <p class="lp-feature-card__desc">
+                Automatically segments long lectures into logical, titled chapters with accurate start and end timestamps.
+              </p>
+            </article>
+
+            <article class="lp-feature-card" data-sf-reveal>
+              <span class="lp-feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <polygon points="10,9 15,12 10,15" />
+                </svg>
+              </span>
+              <h3 class="lp-feature-card__title">Smart video player</h3>
+              <p class="lp-feature-card__desc">
+                Navigate directly between sections, resume exactly where you stopped, and keep notes synced beside the playback window.
+              </p>
+            </article>
+
+            <article class="lp-feature-card" data-sf-reveal>
+              <span class="lp-feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6M8 13h8M8 17h5" />
+                </svg>
+              </span>
+              <h3 class="lp-feature-card__title">AI notes</h3>
+              <p class="lp-feature-card__desc">
+                Distills key concepts, definitions, and takeaways into readable editorial notes linked to their exact video timestamps.
+              </p>
+            </article>
+
+            <article class="lp-feature-card" data-sf-reveal>
+              <span class="lp-feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <h3 class="lp-feature-card__title">MCQ assessments</h3>
+              <p class="lp-feature-card__desc">
+                Reinforce understanding immediately with chapter-aligned multiple-choice questions and concise explanations.
+              </p>
+            </article>
+
+            <article class="lp-feature-card" data-sf-reveal>
+              <span class="lp-feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 3v18h18" />
+                  <path d="M7 14l4-4 4 3 5-6" />
+                </svg>
+              </span>
+              <h3 class="lp-feature-card__title">Learning analytics</h3>
+              <p class="lp-feature-card__desc">
+                Review study patterns, topic familiarity, and assessment accuracy without noisy vanity metrics.
+              </p>
+            </article>
+
+            <article class="lp-feature-card" data-sf-reveal>
+              <span class="lp-feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </span>
+              <h3 class="lp-feature-card__title">Progress tracking</h3>
+              <p class="lp-feature-card__desc">
+                Track completed chapters, saved notes, and remaining lectures across every course inside one calm library.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Learning Studio Preview -->
+      <section id="studio-preview" class="lp-section" aria-labelledby="studio-heading">
+        <div class="lp-container">
+          <div class="lp-section__intro">
+            <span class="eyebrow">Learning studio preview</span>
+            <h2 id="studio-heading" class="lp-section__title">
+              Player, chapters, and notes in one structured workspace.
+            </h2>
+            <p class="lp-section__desc">
+              Select any chapter on the right to preview how playback context, timestamps, and study notes stay aligned.
+            </p>
+          </div>
+
+          <div class="lp-studio" data-sf-reveal>
+            <div class="lp-studio__topbar">
+              <span class="lp-studio__title">Graph Algorithms: Shortest Paths &amp; Dijkstra (CS-204)</span>
+              <span class="sf-badge sf-badge--accent" data-studio-badge>CH-02</span>
+            </div>
+
+            <div class="lp-studio__grid">
+              <div class="lp-studio__player-col">
+                <div class="lp-player-mock">
+                  <div class="lp-player-mock__top">
+                    <span class="text-mono" style="color: #D6F45B">PLAYING PREVIEW</span>
+                    <span class="text-mono" style="color: #E9ECE6">HD · CC</span>
+                  </div>
+                  <div class="lp-player-mock__center">
+                    <span class="lp-player-mock__play" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="6,4 20,12 6,20" />
+                      </svg>
+                    </span>
+                    <span class="lp-player-mock__caption" data-studio-caption>
+                      Greedy Relaxation &amp; Priority Queues
+                    </span>
+                  </div>
+                  <div class="lp-player-mock__controls">
+                    <div class="lp-player-mock__timeline">
+                      <div
+                        class="lp-player-mock__timeline-fill"
+                        data-studio-fill
+                        style="width: 42%"
+                      ></div>
+                    </div>
+                    <div class="lp-player-mock__time-row">
+                      <span data-studio-time>14:20 / 42:18</span>
+                      <span>Chapter-synced</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lp-studio__note-box">
+                  <span class="lp-studio__note-label">Chapter Summary Note</span>
+                  <p class="lp-studio__note-text" data-studio-note>
+                    When the minimum-distance unvisited vertex is popped from a min-heap, its shortest path is guaranteed final for non-negative weights.
+                  </p>
+                </div>
+              </div>
+
+              <div class="lp-studio__chapters-col" role="group" aria-label="Interactive chapter list">
+                <span class="eyebrow">Chapters (04)</span>
+
+                <button
+                  type="button"
+                  class="sf-chapter-card lp-studio-chapter-btn"
+                  data-studio-chapter="0"
+                  aria-pressed="false"
+                >
+                  <span class="sf-chapter-card__index">01</span>
+                  <span class="sf-chapter-card__content">
+                    <span class="sf-chapter-card__header">
+                      <span class="sf-chapter-card__title">Introduction &amp; Problem Framing</span>
+                      <span class="sf-chapter-card__time">00:00 – 07:10</span>
+                    </span>
+                    <span class="sf-chapter-card__desc">Weighted graph setup and notation.</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="sf-chapter-card lp-studio-chapter-btn is-active"
+                  data-studio-chapter="1"
+                  aria-pressed="true"
+                >
+                  <span class="sf-chapter-card__index">02</span>
+                  <span class="sf-chapter-card__content">
+                    <span class="sf-chapter-card__header">
+                      <span class="sf-chapter-card__title">Greedy Relaxation &amp; Priority Queues</span>
+                      <span class="sf-chapter-card__time">07:10 – 19:45</span>
+                    </span>
+                    <span class="sf-chapter-card__desc">Min-heap invariants and edge updates.</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="sf-chapter-card lp-studio-chapter-btn"
+                  data-studio-chapter="2"
+                  aria-pressed="false"
+                >
+                  <span class="sf-chapter-card__index">03</span>
+                  <span class="sf-chapter-card__content">
+                    <span class="sf-chapter-card__header">
+                      <span class="sf-chapter-card__title">Time Complexity Breakdown</span>
+                      <span class="sf-chapter-card__time">19:45 – 31:00</span>
+                    </span>
+                    <span class="sf-chapter-card__desc">Comparing heap vs. array queues.</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="sf-chapter-card lp-studio-chapter-btn"
+                  data-studio-chapter="3"
+                  aria-pressed="false"
+                >
+                  <span class="sf-chapter-card__index">04</span>
+                  <span class="sf-chapter-card__content">
+                    <span class="sf-chapter-card__header">
+                      <span class="sf-chapter-card__title">Limitations with Negative Edges</span>
+                      <span class="sf-chapter-card__time">31:00 – 42:18</span>
+                    </span>
+                    <span class="sf-chapter-card__desc">When to switch to Bellman-Ford.</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Benefits / About -->
+      <section id="about" class="lp-section lp-section--surface" aria-labelledby="benefits-heading">
+        <div class="lp-container">
+          <div class="lp-benefits" data-sf-reveal>
+            <div class="lp-section__intro" style="margin-bottom: 0">
+              <span class="eyebrow">Why StudyFlow</span>
+              <h2 id="benefits-heading" class="lp-section__title">
+                Built to bring textbook clarity to long video tutorials.
+              </h2>
+              <p class="lp-section__desc">
+                Recorded lectures contain valuable depth, yet they are difficult to skim, revise, or test yourself against. StudyFlow organises each video like a structured study guide so your effort goes into understanding instead of searching.
+              </p>
+            </div>
+
+            <div class="lp-benefit-list">
+              <article class="lp-benefit-item">
+                <span class="lp-benefit-item__marker">01</span>
+                <div>
+                  <h3>Break down marathon recordings</h3>
+                  <p>
+                    Divide multi-hour tutorials into manageable study sessions with clear topic boundaries and readable titles.
+                  </p>
+                </div>
+              </article>
+
+              <article class="lp-benefit-item">
+                <span class="lp-benefit-item__marker">02</span>
+                <div>
+                  <h3>Keep revision grounded in timestamps</h3>
+                  <p>
+                    Every generated note and personal bookmark stays tied to the exact moment an instructor explains a concept.
+                  </p>
+                </div>
+              </article>
+
+              <article class="lp-benefit-item">
+                <span class="lp-benefit-item__marker">03</span>
+                <div>
+                  <h3>Turn passive watching into active recall</h3>
+                  <p>
+                    Follow each chapter with targeted MCQ checks so you verify comprehension before moving to the next lecture.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ -->
+      <section id="faq" class="lp-section" aria-labelledby="faq-heading">
+        <div class="lp-container">
+          <div class="lp-section__intro">
+            <span class="eyebrow">FAQ</span>
+            <h2 id="faq-heading" class="lp-section__title">
+              Frequently asked questions.
+            </h2>
+          </div>
+
+          <div class="lp-faq" data-sf-reveal>
+            <article class="lp-faq-item is-open" data-lp-faq-item>
+              <button
+                type="button"
+                class="lp-faq__trigger"
+                aria-expanded="true"
+              >
+                <span>Which video links are compatible with StudyFlow?</span>
+                <span class="lp-faq__icon" aria-hidden="true">−</span>
+              </button>
+              <div class="lp-faq__panel">
+                StudyFlow is designed for publicly accessible educational video links and recorded lecture URLs supported by the backend ingestion pipeline. Private, paywalled, or DRM-protected videos are not supported.
+              </div>
+            </article>
+
+            <article class="lp-faq-item" data-lp-faq-item>
+              <button
+                type="button"
+                class="lp-faq__trigger"
+                aria-expanded="false"
+              >
+                <span>What if a video does not have a transcript?</span>
+                <span class="lp-faq__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="lp-faq__panel">
+                When captions or transcripts are available, StudyFlow uses them directly to generate chapters and notes. If a video lacks subtitles, transcription support depends on the configured audio-processing service in your StudyFlow deployment.
+              </div>
+            </article>
+
+            <article class="lp-faq-item" data-lp-faq-item>
+              <button
+                type="button"
+                class="lp-faq__trigger"
+                aria-expanded="false"
+              >
+                <span>Should I review generated notes and quiz questions?</span>
+                <span class="lp-faq__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="lp-faq__panel">
+                Yes. AI-generated notes and MCQ assessments are designed to accelerate revision and structure, not replace primary course material. Always verify formulas, definitions, and exam details against the original lecture timestamps.
+              </div>
+            </article>
+
+            <article class="lp-faq-item" data-lp-faq-item>
+              <button
+                type="button"
+                class="lp-faq__trigger"
+                aria-expanded="false"
+              >
+                <span>How does StudyFlow handle my privacy and study data?</span>
+                <span class="lp-faq__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="lp-faq__panel">
+                Your library, notes, and progress live inside your configured StudyFlow backend and PostgreSQL database. Environment secrets and credentials are stored locally via environment variables and are never hardcoded in source code.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Call to Action -->
+      <section class="lp-cta-strip" aria-label="Get started">
+        <div class="lp-container">
+          <div class="lp-cta-strip__inner">
+            <div>
+              <h2 class="lp-cta-strip__title">Ready to structure your next lecture?</h2>
+              <p class="lp-cta-strip__desc">
+                Open the StudyFlow workspace or inspect the reusable component library.
+              </p>
+            </div>
+            <div class="sf-row">
+              <a href="pages/register.html" class="sf-btn sf-btn--primary sf-btn--lg">
+                Start Learning
+              </a>
+              <a href="pages/design-system.html" class="sf-btn sf-btn--secondary sf-btn--lg">
+                View Design System
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="lp-footer">
+      <div class="lp-container">
+        <div class="lp-footer__grid">
+          <div>
+            <a href="index.html" class="lp-brand">
+              <span class="lp-brand__mark" aria-hidden="true">SF</span>
+              <span>StudyFlow</span>
+            </a>
+            <p class="text-muted" style="font-size: var(--text-sm); margin-top: var(--space-3); max-width: 34ch">
+              AI-powered educational video learning platform built for focused study and structured revision.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="lp-footer__heading">Navigation</h3>
+            <ul class="lp-footer__list">
+              <li><a href="#features" class="lp-footer__link">Features</a></li>
+              <li><a href="#how-it-works" class="lp-footer__link">How it works</a></li>
+              <li><a href="#studio-preview" class="lp-footer__link">Learning Studio</a></li>
+              <li><a href="#about" class="lp-footer__link">About</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="lp-footer__heading">Legal</h3>
+            <ul class="lp-footer__list">
+              <li><a href="#faq" class="lp-footer__link">Privacy Policy</a></li>
+              <li><a href="#faq" class="lp-footer__link">Terms of Service</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="lp-footer__heading">Contact</h3>
+            <ul class="lp-footer__list">
+              <li><a href="mailto:hello@studyflow.app" class="lp-footer__link">hello@studyflow.app</a></li>
+              <li><a href="pages/dashboard.html" class="lp-footer__link">Open Workspace</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lp-footer__bottom">
+          <span>&copy; 2026 StudyFlow. All rights reserved.</span>
+          <span class="mono">Editorial Academic Edition</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/landing.js"></script>
+    <script src="assets/js/motion.js"></script>
+  </body>
+</html>

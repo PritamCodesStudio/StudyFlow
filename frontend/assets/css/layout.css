@@ -1,0 +1,196 @@
+/* ==========================================================================
+   StudyFlow Design System — App Shell & Responsive Layout
+   ========================================================================== */
+
+.sf-app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+  background-color: var(--color-bg-page);
+}
+
+.sf-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sf-content {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-8) var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* Page Header */
+.sf-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  border-bottom: var(--border-default);
+}
+
+.sf-page-header__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sf-page-header__subtitle {
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  max-width: 62ch;
+}
+
+.sf-page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* Section Container */
+.sf-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sf-section__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.sf-section__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* Surface Panel */
+.sf-panel {
+  background-color: var(--color-bg-card);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+}
+
+.sf-panel--flat {
+  box-shadow: none;
+}
+
+/* Grids */
+.sf-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sf-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sf-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sf-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sf-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.sf-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Backdrop for mobile sidebar drawer */
+.sf-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(24, 53, 41, 0.45);
+  z-index: var(--z-backdrop);
+}
+
+.sf-sidebar-backdrop.is-open {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .sf-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sf-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sf-content {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 860px) {
+  .sf-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sf-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    transition: transform var(--duration-normal) var(--ease-standard);
+    z-index: var(--z-sidebar);
+  }
+
+  .sf-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sf-topbar__menu-btn {
+    display: inline-flex;
+  }
+
+  .sf-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .sf-grid--2,
+  .sf-grid--3,
+  .sf-grid--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sf-content {
+    padding: var(--space-4);
+    gap: var(--space-6);
+  }
+
+  .sf-panel {
+    padding: var(--space-4);
+  }
+}

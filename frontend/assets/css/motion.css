@@ -1,0 +1,321 @@
+/* ==========================================================================
+   StudyFlow — Part 5.5 Motion, Cursor & Responsive Hardening
+   Editorial Academic + Neo-Brutalist Identity Preserved.
+   Strict: transform & opacity only, zero gradients, zero glassmorphism.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Safe Horizontal Overflow & Sticky Compatibility
+   -------------------------------------------------------------------------- */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+a,
+span,
+code {
+  overflow-wrap: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   2. Custom Cursor Disabled (Native OS cursor used everywhere)
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   3. Hero Entrance Animations (GPU transform & opacity only)
+   -------------------------------------------------------------------------- */
+@keyframes sf-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sf-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sf-hero-enter {
+  opacity: 0;
+  animation: sf-fade-up 520ms var(--ease-standard) forwards;
+}
+
+.sf-hero-enter--delay-1 {
+  animation-delay: 60ms;
+}
+
+.sf-hero-enter--delay-2 {
+  animation-delay: 140ms;
+}
+
+.sf-hero-enter--delay-3 {
+  animation-delay: 220ms;
+}
+
+.sf-hero-enter--delay-4 {
+  animation-delay: 280ms;
+}
+
+/* --------------------------------------------------------------------------
+   4. Scroll Reveal System (IntersectionObserver)
+   -------------------------------------------------------------------------- */
+[data-sf-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 460ms var(--ease-standard),
+    transform 460ms var(--ease-standard);
+}
+
+[data-sf-reveal="fade-in"] {
+  transform: none;
+}
+
+[data-sf-reveal="slide-left"] {
+  transform: translate3d(-16px, 0, 0);
+}
+
+[data-sf-reveal="slide-right"] {
+  transform: translate3d(16px, 0, 0);
+}
+
+[data-sf-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Staggered card delays */
+[data-sf-stagger] > *:nth-child(2) {
+  transition-delay: 60ms;
+}
+[data-sf-stagger] > *:nth-child(3) {
+  transition-delay: 120ms;
+}
+[data-sf-stagger] > *:nth-child(4) {
+  transition-delay: 180ms;
+}
+[data-sf-stagger] > *:nth-child(5) {
+  transition-delay: 240ms;
+}
+[data-sf-stagger] > *:nth-child(6) {
+  transition-delay: 300ms;
+}
+
+/* --------------------------------------------------------------------------
+   5. Micro-Interactions (Modals, Dropdowns, Toasts, Video Cards)
+   -------------------------------------------------------------------------- */
+.sf-modal-backdrop.is-open {
+  animation: sf-fade-in 160ms var(--ease-standard);
+}
+
+.sf-modal-backdrop.is-open .sf-modal {
+  animation: sf-modal-enter 200ms var(--ease-standard);
+}
+
+@keyframes sf-modal-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.sf-dropdown.is-open .sf-dropdown__menu {
+  animation: sf-dropdown-enter 140ms var(--ease-standard);
+}
+
+@keyframes sf-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sf-toast {
+  animation: sf-fade-up 200ms var(--ease-standard);
+}
+
+/* Subtle video card play emphasis on hover */
+.sf-video-card__thumb::after {
+  content: "PLAY";
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-mono);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  border: 1px solid var(--color-text-primary);
+  opacity: 0;
+  transform: translate3d(0, 4px, 0);
+  transition: opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.sf-video-card:hover .sf-video-card__thumb::after {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.sf-video-card:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.sf-video-card,
+.sf-stat-card,
+.sf-chapter-card,
+.lp-step,
+.lp-feature-card {
+  transition: transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+/* --------------------------------------------------------------------------
+   6. Complete Responsive Hardening (320px -> 1920px)
+   -------------------------------------------------------------------------- */
+/* Large desktop breathing room */
+@media (min-width: 1600px) {
+  .sf-content {
+    max-width: 1380px;
+  }
+}
+
+/* Tablet landscape / compact laptop */
+@media (max-width: 1100px) and (min-width: 861px) {
+  :root {
+    --sidebar-width: 212px;
+  }
+}
+
+/* Mobile & Tablet Portrait touch targets */
+@media (max-width: 860px) {
+  .sf-nav-item {
+    min-height: 44px;
+    padding: 0.65rem var(--space-3);
+  }
+
+  .sf-icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sf-btn {
+    min-height: 42px;
+  }
+
+  .sf-btn--sm {
+    min-height: 36px;
+  }
+}
+
+/* Small & ultra-small phones (320px - 430px) */
+@media (max-width: 430px) {
+  .lp-container {
+    padding: 0 var(--space-4);
+  }
+
+  .lp-hero__title {
+    font-size: clamp(1.85rem, 8.5vw, 2.25rem);
+  }
+
+  .lp-hero__ctas,
+  .lp-hero__ctas .sf-btn,
+  .sf-page-header__actions .sf-btn,
+  .sf-modal__footer {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sf-modal__footer .sf-btn {
+    width: 100%;
+  }
+
+  .sf-chapter-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .lp-studio__player-col,
+  .lp-studio__chapters-col {
+    padding: var(--space-4);
+  }
+
+  .auth-main {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .auth-card {
+    padding: var(--space-5);
+  }
+
+  .sf-topbar {
+    gap: var(--space-2);
+  }
+
+  .sf-breadcrumb {
+    font-size: var(--text-xs);
+  }
+
+  .sf-stat-card__value {
+    font-size: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Accessibility — Respect prefers-reduced-motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sf-hero-enter,
+  [data-sf-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

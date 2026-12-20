@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyFlow — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/motion.css" />
+  </head>
+  <body>
+    <div class="sf-app">
+      <div class="sf-sidebar-backdrop" data-sf-sidebar-backdrop></div>
+
+      <!-- Sidebar -->
+      <aside class="sf-sidebar" data-sf-sidebar aria-label="Primary navigation">
+        <div class="sf-sidebar__brand">
+          <a href="../index.html" class="sf-brand-mark">
+            <span class="sf-brand-mark__icon" aria-hidden="true">SF</span>
+            <span>StudyFlow</span>
+          </a>
+          <button
+            type="button"
+            class="sf-sidebar__close"
+            data-sf-sidebar-close
+            aria-label="Close navigation menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sf-sidebar__label">Workspace</div>
+        <nav class="sf-sidebar__nav">
+          <a href="dashboard.html" class="sf-nav-item is-active" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="design-system.html#video-cards" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="5" width="15" height="14" rx="2" />
+              <path d="m17 10 5-3v10l-5-3" />
+            </svg>
+            <span>My Videos</span>
+          </a>
+          <a href="design-system.html#chapter-cards" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>My Library</span>
+          </a>
+          <a href="design-system.html#tabs-section" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5" />
+            </svg>
+            <span>My Notes</span>
+          </a>
+          <a href="design-system.html#progress-section" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Practice</span>
+          </a>
+          <a href="design-system.html#stats-section" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 3v18h18" />
+              <path d="M7 14l4-4 4 3 5-6" />
+            </svg>
+            <span>Analytics</span>
+          </a>
+        </nav>
+
+        <div class="sf-sidebar__label">System</div>
+        <nav class="sf-sidebar__nav">
+          <a href="profile.html" class="sf-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sf-sidebar__footer">
+          <a href="profile.html" class="sf-sidebar__profile">
+            <span id="dashboard-avatar" class="sf-avatar" aria-hidden="true">SF</span>
+            <div>
+              <div id="dashboard-user-name" class="sf-sidebar__profile-name">Loading...</div>
+              <div class="sf-sidebar__profile-role">Manage profile</div>
+            </div>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="sf-main">
+        <header class="sf-topbar">
+          <div class="sf-topbar__left">
+            <button
+              type="button"
+              class="sf-icon-btn sf-topbar__menu-btn"
+              data-sf-sidebar-open
+              aria-label="Open navigation menu"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            </button>
+            <nav class="sf-breadcrumb" aria-label="Breadcrumb">
+              <span>StudyFlow</span>
+              <span aria-hidden="true">/</span>
+              <span class="sf-breadcrumb__current">Dashboard</span>
+            </nav>
+          </div>
+
+          <div class="sf-topbar__right">
+            <div class="sf-search sf-topbar__search">
+              <svg class="sf-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                class="sf-search__input"
+                placeholder="Search lectures..."
+                aria-label="Search lectures"
+              />
+              <span class="sf-search__kbd">/</span>
+            </div>
+            <a href="profile.html" class="sf-btn sf-btn--secondary sf-btn--sm">
+              Profile
+            </a>
+            <button type="button" id="dashboard-logout-btn" class="sf-btn sf-btn--primary sf-btn--sm">
+              Sign Out
+            </button>
+          </div>
+        </header>
+
+        <main class="sf-content">
+          <div class="sf-page-header">
+            <div class="sf-page-header__title-group">
+              <span class="eyebrow">Academic Workspace</span>
+              <h1 id="dashboard-greeting">Welcome back to StudyFlow</h1>
+              <p class="sf-page-header__subtitle">
+                Editorial Academic shell built with the Part 02 reusable design system. Open the full component gallery to inspect every token and state.
+              </p>
+            </div>
+            <div class="sf-page-header__actions">
+              <a href="design-system.html" class="sf-btn sf-btn--secondary">
+                Component Gallery (18)
+              </a>
+            </div>
+          </div>
+
+          <section class="sf-grid sf-grid--4" aria-label="Study metrics">
+            <article class="sf-stat-card sf-stat-card--accent">
+              <span class="sf-stat-card__label">Weekly Focus</span>
+              <div class="sf-stat-card__value">14.5h</div>
+              <span class="sf-stat-card__delta">Sample preview</span>
+            </article>
+            <article class="sf-stat-card">
+              <span class="sf-stat-card__label">Saved Lectures</span>
+              <div class="sf-stat-card__value">12</div>
+              <span class="sf-stat-card__delta">3 courses</span>
+            </article>
+            <article class="sf-stat-card">
+              <span class="sf-stat-card__label">Study Notes</span>
+              <div class="sf-stat-card__value">48</div>
+              <span class="sf-stat-card__delta">Indexed</span>
+            </article>
+            <article class="sf-stat-card">
+              <span class="sf-stat-card__label">Practice Streak</span>
+              <div class="sf-stat-card__value">6d</div>
+              <span class="sf-stat-card__delta">On track</span>
+            </article>
+          </section>
+
+          <section class="sf-grid sf-grid--2">
+            <div class="sf-panel sf-stack">
+              <div class="sf-section__header">
+                <h3>Continue Learning</h3>
+                <span class="sf-badge sf-badge--accent">CS-204</span>
+              </div>
+              <p class="text-muted" style="font-size: var(--text-sm)">
+                Graph Algorithms: Shortest Paths &amp; Dijkstra — Chapter 02
+              </p>
+              <div class="sf-progress-wrap">
+                <div class="sf-progress-wrap__header">
+                  <span>Lecture progress</span>
+                  <span class="mono">72%</span>
+                </div>
+                <div class="sf-progress sf-progress--accent">
+                  <div class="sf-progress__bar" style="width: 72%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sf-panel sf-stack">
+              <div class="sf-section__header">
+                <h3>Design System Tokens</h3>
+                <span class="sf-badge sf-badge--forest">Part 02</span>
+              </div>
+              <p class="text-muted" style="font-size: var(--text-sm)">
+                All colours, typography, spacing, borders, and shadows are defined centrally in <code>assets/css/tokens.css</code>.
+              </p>
+              <div class="sf-row">
+                <a href="design-system.html" class="sf-btn sf-btn--primary sf-btn--sm">
+                  Open Showcase
+                </a>
+                <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--secondary sf-btn--sm">
+                  Backend Swagger
+                </a>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/motion.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script>
+      (async function () {
+        const user = await StudyFlowAuth.requireAuth({ redirectTo: "login.html" });
+        if (!user) return;
+        const greeting = document.getElementById("dashboard-greeting");
+        const nameEl = document.getElementById("dashboard-user-name");
+        const avatarEl = document.getElementById("dashboard-avatar");
+        if (greeting) greeting.textContent = `Welcome back, ${user.full_name}`;
+        if (nameEl) nameEl.textContent = user.full_name;
+        if (avatarEl) {
+          avatarEl.textContent = user.full_name
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((p) => p[0].toUpperCase())
+            .join("");
+        }
+      })();
+      document.getElementById("dashboard-logout-btn").addEventListener("click", () => {
+        StudyFlowAuth.logout({ redirectTo: "login.html" });
+      });
+    </script>
+  </body>
+</html>
